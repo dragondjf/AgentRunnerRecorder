@@ -48,9 +48,9 @@ REQUIREMENTS_WIN = ROOT / "requirements-windows.txt"
 
 _is_windows = platform.system() == "Windows"
 
-# 阿里云镜像
-_PIP_MIRROR = "https://mirrors.aliyun.com/pypi/simple/"
-_PIP_TRUSTED = "mirrors.aliyun.com"
+# pip 镜像：默认阿里云（国内本地构建提速）；CI 可通过环境变量切到官方 PyPI
+_PIP_MIRROR = os.environ.get("PIP_MIRROR") or "https://mirrors.aliyun.com/pypi/simple/"
+_PIP_TRUSTED = os.environ.get("PIP_TRUSTED_HOST") or "mirrors.aliyun.com"
 
 # 子进程环境（UTF-8 + 清除代理）
 _SUBPROCESS_ENV = {

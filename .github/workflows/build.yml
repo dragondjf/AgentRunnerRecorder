@@ -72,7 +72,7 @@ jobs:
           cp -rf images "${DIST}/images"
           cp recorder_app.py "${DIST}/recorder_app.py"
 
-      - name: build_release.py (venv + Aliyun pip + PyInstaller + zip)
+      - name: build_release.py (venv + PyPI + PyInstaller + zip)
         shell: bash
         env:
           PREBUILT: '1'
@@ -80,6 +80,9 @@ jobs:
           PYTHONUTF8: '1'
           LC_ALL: 'C.UTF-8'
           LANG: 'C.UTF-8'
+          # CI runner 访问官方 PyPI 更快，避免阿里云镜像限速导致依赖下载耗时过长
+          PIP_MIRROR: 'https://pypi.org/simple'
+          PIP_TRUSTED_HOST: 'pypi.org'
         run: python build_release.py
 
       - name: Upload artifact
