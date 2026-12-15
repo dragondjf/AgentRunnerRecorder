@@ -925,7 +925,12 @@ class ScreenRecorderApp:
         if getattr(self, '_shot_ctrl', None) is None:
             self._shot_ctrl = ScreenshotController(parent=self.root)
         self._shooting = True
-        self._shot_ctrl.run(on_done=self._on_screenshot_done)
+        # 多点截图落盘目录：优先当前录制项目的 my_screenshots/，否则回退用户图片目录
+        cache_dir = None
+        if self._output_dir and os.path.isdir(self._output_dir):
+            cache_dir = os.path.join(self._output_dir, 'AgentRunnerScreenshot')
+        self._shot_ctrl.run(on_done=self._on_screenshot_done,
+                            cache_dir=cache_dir)
 
     def _on_screenshot_done(self, success, image):
         """截图工具结束后：还原主程序窗口并重排布局。"""
